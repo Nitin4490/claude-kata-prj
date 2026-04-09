@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# AI / ML
+*.bin
+*.pt
+*.onnx
+*.model
+
+# Chroma / DB
+chroma/
+*.db
+
+# Cache
+.cache/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log

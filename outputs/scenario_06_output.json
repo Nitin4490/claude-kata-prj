@@ -1,0 +1,29 @@
+{
+  "scenario_num": 6,
+  "scenario_name": "Repeated unresolved authentication issue",
+  "case_input": {
+    "case_id": "CASE-703",
+    "org_id": "ORG-101",
+    "title": "PAT authentication issue \u2014 multiple prior attempts unresolved",
+    "description": "This is a follow-up on an ongoing token authentication issue. We have contacted support multiple times. The token keeps failing for organization resources despite regenerating it twice. Previous support responses have not resolved the issue.",
+    "token_id": "TOK-402"
+  },
+  "result": {
+    "issue_type": "authentication",
+    "evidence": {
+      "from_docs": "Organization owners can approve or deny fine-grained personal access tokens that request access to their organization. PATs may require SAML SSO authorization for organization access.",
+      "from_tools": "Token TOK-402 is valid (not expired/revoked) but sso_authorized=false while sso_required_by_org=true. Org ORG-101 has SSO enabled. Case history shows 2 prior agent attempts suggesting token regeneration and permission checks, but the SSO authorization issue was not identified."
+    },
+    "tools_used": [
+      "get_case_history",
+      "get_prior_case_history",
+      "get_org_context",
+      "check_token_status"
+    ],
+    "key_findings": "The token is valid but not authorized for SAML SSO access to the organization. The org requires SSO authorization for all tokens, but this specific token has not been SSO-authorized by the user.",
+    "decision": "resolve",
+    "customer_response": "I've identified the root cause of your token authentication issue. Your token TOK-402 is valid but not authorized for SAML SSO access to your organization (ORG-101). Since your organization has SAML SSO enabled, all personal access tokens must be explicitly authorized.\n\nTo resolve this:\n1. Go to your Personal Access Token settings: https://github.com/settings/tokens\n2. Find your token and click 'Configure SSO'\n3. Click 'Authorize' next to your organization\n4. Test your API calls again\n\nThis explains why regenerating the token didn't help - the new tokens also needed SSO authorization. This should resolve your authentication issues immediately.",
+    "internal_note": "Classic case of SSO authorization missing. Token valid but sso_authorized=false while org requires SSO. Previous agents missed this - should have checked token SSO status first given the org context. Customer should be able to self-resolve by authorizing token for SSO."
+  },
+  "elapsed_sec": 23.1
+}

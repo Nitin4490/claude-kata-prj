@@ -1,0 +1,29 @@
+{
+  "scenario_num": 1,
+  "scenario_name": "Feature entitlement dispute",
+  "case_input": {
+    "case_id": "CASE-701",
+    "org_id": "ORG-101",
+    "title": "Advanced security feature not visible in org settings",
+    "description": "Our organization should have access to GitHub Advanced Security as part of our Enterprise plan, but the feature does not appear in our organization settings. We are paying for Enterprise Cloud.",
+    "feature_name": "advanced_security"
+  },
+  "result": {
+    "issue_type": "entitlement",
+    "evidence": {
+      "from_docs": "GitHub Enterprise Cloud provides full billing information for plan management and organization settings access through profile picture menu, but specific Advanced Security feature visibility documentation not retrieved",
+      "from_tools": "Organization on active GitHub Enterprise Cloud plan with current billing status and premium support tier. Entitlement check tool failed with parameter error, preventing verification of Advanced Security feature access rights"
+    },
+    "tools_used": [
+      "get_org_context",
+      "get_case_history",
+      "check_plan_and_billing",
+      "check_entitlement"
+    ],
+    "key_findings": "Customer has active GitHub Enterprise Cloud subscription with healthy billing status. However, technical tool failure prevented verification of Advanced Security entitlements, and case lacks specific details about which security feature is missing.",
+    "decision": "clarify",
+    "customer_response": "Thank you for contacting GitHub Support regarding Advanced Security feature visibility. To help diagnose this issue effectively, I need some additional information:\n\n1. Which specific Advanced Security feature are you unable to see? (e.g., Code Scanning, Secret Scanning, Dependency Review)\n2. Which user account is experiencing this issue, and what are their organization permissions?\n3. Are you looking in Organization Settings > Security & analysis, or a different location?\n4. When did you first notice this feature was missing?\n\nYour organization (acme-corp) is on GitHub Enterprise Cloud with active billing, which should include Advanced Security features. With these details, I can verify your entitlements and provide specific guidance on accessing the features you need.",
+    "internal_note": "Tool check_entitlement failed with parameter error - needs investigation. Org has Enterprise Cloud plan which should include Advanced Security. Need customer to specify exact feature and access path before proceeding with entitlement verification."
+  },
+  "elapsed_sec": 52.2
+}

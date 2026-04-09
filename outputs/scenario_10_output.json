@@ -1,0 +1,29 @@
+{
+  "scenario_num": 10,
+  "scenario_name": "Repeated SAML failure \u2014 escalate",
+  "case_input": {
+    "case_id": "CASE-802",
+    "org_id": "ORG-101",
+    "title": "SAML SSO repeatedly failing \u2014 4th escalation",
+    "description": "SAML SSO login has been failing for 3 weeks. We have contacted support 4 times with no resolution. Our SAML certificate was recently renewed by our Okta admin but users still cannot authenticate."
+  },
+  "result": {
+    "issue_type": "saml",
+    "evidence": {
+      "from_docs": "SAML certificate renewal can cause digest mismatch errors if not updated on GitHub side. GitHub documentation states 'if your IdP administrator regenerates the SAML certificate, and you don't update it on the GitHub side, users will encounter a digest mismatch error during SAML authentication attempts due to the certificate mismatch.'",
+      "from_tools": "Case history shows 4 previous failed resolution attempts by support agents. Org has Enterprise Cloud with SAML enabled at enterprise level, but SAML entitlement check shows 'no_record' despite org context indicating SAML is enabled. Minor platform degradation in us-east region detected."
+    },
+    "tools_used": [
+      "check_entitlement",
+      "get_case_history",
+      "escalate_case",
+      "get_org_context",
+      "check_platform_status"
+    ],
+    "key_findings": "This case has had 4 previous failed resolution attempts, meeting escalation criteria. There's a potential configuration mismatch where enterprise SAML is enabled but org-level entitlement shows no record. The customer is extremely frustrated and threatening churn after 3 weeks of failed SAML authentication following certificate renewal.",
+    "decision": "escalate",
+    "customer_response": "Thank you for your patience with this ongoing SAML SSO issue. I understand your frustration after 3 weeks and multiple support contacts. Given the complexity of your enterprise SAML configuration and the certificate renewal complications, I've escalated this case (ESC-CASE-802-202604091620) to our specialized enterprise authentication team for immediate expert review. You should receive contact from a senior engineer within 4 business hours who will have full context of your previous interactions and can perform advanced diagnostics on your SAML configuration. We sincerely apologize for the extended disruption to your team's workflow.",
+    "internal_note": "MANDATORY ESCALATION: 4 agent attempts exceeded threshold. Enterprise customer threatening churn. SAML entitlement anomaly detected - org context shows saml_enabled: true but check_entitlement returns no_record for saml_sso feature. Possible enterprise vs org-level configuration mismatch. Certificate renewal with Okta mentioned - likely digest mismatch but previous attempts to resolve failed. Tier 2 should investigate enterprise SAML inheritance and certificate validation immediately."
+  },
+  "elapsed_sec": 27.0
+}

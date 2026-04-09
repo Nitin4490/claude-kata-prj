@@ -1,0 +1,30 @@
+{
+  "scenario_num": 2,
+  "scenario_name": "Paid features locked",
+  "case_input": {
+    "case_id": "CASE-702",
+    "org_id": "ORG-102",
+    "title": "GitHub Actions workflows not running on Team plan",
+    "description": "Our GitHub Actions workflows have stopped running completely. We are on the Team plan and pay monthly. This is blocking our CI/CD pipeline and all deployments.",
+    "feature_name": "github_actions"
+  },
+  "result": {
+    "issue_type": "billing",
+    "evidence": {
+      "from_docs": "GitHub documentation shows that API endpoints and features can be blocked when organization access restrictions are in place or when billing issues prevent feature access.",
+      "from_tools": "Organization ORG-102 (BuildBot Ltd) has billing_status: 'past_due' with overdue invoice INV-302 for $400 USD due 2026-03-31. GitHub Actions entitlement is disabled with source: 'billing_hold'. There's also a pending downgrade scheduled."
+    },
+    "tools_used": [
+      "check_plan_and_billing",
+      "check_entitlement",
+      "get_case_history",
+      "get_org_context",
+      "check_platform_status"
+    ],
+    "key_findings": "GitHub Actions workflows are not running because the organization has an overdue invoice ($400 USD from March 2026) causing a billing hold. The feature is explicitly disabled due to 'billing_hold' status, not a platform issue.",
+    "decision": "resolve",
+    "customer_response": "Hello,\n\nI've identified the issue with your GitHub Actions workflows. Your organization currently has an overdue invoice (INV-302) for $400 USD from March 2026 that needs to be settled. Due to this past-due billing status, GitHub Actions has been temporarily disabled under a billing hold.\n\nTo restore your GitHub Actions workflows:\n1. Please settle the overdue invoice for $400 USD\n2. Once payment is processed, GitHub Actions will be automatically re-enabled\n3. Your workflows should resume normal operation within a few minutes of payment confirmation\n\nYou can view and pay your invoice by going to your organization's billing settings. If you need assistance with payment processing, please let us know.\n\nBest regards,\nGitHub Support",
+    "internal_note": "BILLING HOLD: ORG-102 has overdue invoice INV-302 ($400 USD, due 2026-03-31). GitHub Actions disabled via billing_hold. Also has pending downgrade. Customer needs to pay invoice to restore service. Standard billing resolution - no escalation needed."
+  },
+  "elapsed_sec": 22.9
+}
